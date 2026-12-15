@@ -10,7 +10,11 @@ output was clearly expected, contradicting its exit code, or garbled.
 # Tests
 
 Run all tests on instabox using `ibox` (see the `instabox-dev` skill and
-`~/code/kstack/global/instabox-dev/profiles.json` for per-repo box profiles):
+`~/code/kstack/global/instabox-dev/profiles.json` for per-repo box profiles).
+Even when the Lody host itself runs on an Instabox VM (such as `lody-host`), it
+is a shared lightweight control plane — never run `npm ci`, `uv sync`, `tsc`,
+`pytest`, `vitest`, `playwright`, or `npm test` directly on the Lody host;
+always dispatch builds and tests to an isolated worker sandbox via `ibox`:
 
 - Quick checks (<10 min): `ibox test -- <cmd>` (ephemeral box from the repo's
   `ready-<repo>` snapshot, auto-deleted on exit).

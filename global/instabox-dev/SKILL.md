@@ -7,6 +7,8 @@ description: Use when running repo tests, iterative cloud debugging, UI previews
 
 Use `ibox` (installed in `~/.local/bin/ibox`, source in `~/code/kstack/global/instabox-dev`) so every repo gets its right template, CPU/RAM spec, warm `ready-<repo>` snapshot, incremental sync, and automatic cleanup.
 
+> **Control-plane rule:** Even if your current session runs on a cloud Lody host inside Instabox (e.g. `lody-host`), never install dependencies or run `tsc` / `pytest` / `vitest` / `playwright` / `npm test` directly on that host. Always fan out via `ibox test` to an isolated worker sandbox so concurrent Lody sessions do not OOM.
+
 ## Choose the mode
 
 | Workload | Command | Lifecycle |
