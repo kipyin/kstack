@@ -1,0 +1,147 @@
+{
+  "defaults": {
+    "template": "universal",
+    "vcpus": 4,
+    "memMiB": 8192,
+    "autoSuspend": "10m",
+    "deleteAfter": "12h",
+    "runDeleteAfter": "30m",
+    "timeout": "10m",
+    "includedDiskGiB": 200,
+    "storageOverageUsdPerGiBMonth": 0.08
+  },
+  "repos": {
+    "lightmind": {
+      "githubRepo": "lightxlab/lightmind",
+      "template": "agent-browser",
+      "vcpus": 8,
+      "memMiB": 16384,
+      "snapshot": "ready-lightmind",
+      "remoteDir": "/data/workspace/lightmind",
+      "lockfiles": ["package-lock.json"],
+      "setup": "npm ci && npx playwright install chromium",
+      "defaultCmd": "npm run lint && npm run typecheck && npm test",
+      "notes": "Node 22 + Playwright Chromium (safe-zone:guard)"
+    },
+    "lightology": {
+      "githubRepo": "lightxlab/lightology",
+      "template": "agent-browser",
+      "vcpus": 4,
+      "memMiB": 8192,
+      "snapshot": "ready-lightology",
+      "remoteDir": "/data/workspace/lightology",
+      "lockfiles": ["package-lock.json"],
+      "setup": "npm ci && npx playwright install chromium",
+      "defaultCmd": "npm run lint && npm run typecheck && npm test",
+      "notes": "Node 22 + Vite + Playwright E2E"
+    },
+    "lighthub": {
+      "githubRepo": "lightxlab/lighthub",
+      "template": "agent-browser",
+      "vcpus": 4,
+      "memMiB": 8192,
+      "snapshot": "ready-lighthub",
+      "remoteDir": "/data/workspace/lighthub",
+      "lockfiles": ["uv.lock", "web/package-lock.json"],
+      "setup": "uv sync --frozen && uv run playwright install chromium && (cd web && npm ci)",
+      "defaultCmd": "uv run pytest && (cd web && npm test)",
+      "notes": "Python 3.12 (uv + playwright) + React/Vitest web panel"
+    },
+    "lighthouse": {
+      "githubRepo": "lightxlab/lighthouse",
+      "template": "universal",
+      "vcpus": 4,
+      "memMiB": 8192,
+      "snapshot": "ready-lighthouse",
+      "remoteDir": "/data/workspace/lighthouse",
+      "lockfiles": ["uv.lock"],
+      "setup": "uv sync --frozen",
+      "defaultCmd": "uv run pytest",
+      "notes": "Python 3.12 + QuantLib/pandas/numpy"
+    },
+    "lightcross": {
+      "githubRepo": "lightxlab/lightcross",
+      "template": "universal",
+      "vcpus": 4,
+      "memMiB": 8192,
+      "snapshot": "ready-lightcross",
+      "remoteDir": "/data/workspace/lightcross",
+      "lockfiles": ["uv.lock"],
+      "setup": "uv sync --frozen",
+      "defaultCmd": "uv run pytest",
+      "notes": "Python 3.12 + fastparquet/mutmut"
+    },
+    "liit-csm": {
+      "githubRepo": "lightxlab/liit-csm",
+      "template": "universal",
+      "vcpus": 4,
+      "memMiB": 8192,
+      "snapshot": "ready-liit-csm",
+      "remoteDir": "/data/workspace/liit-csm",
+      "lockfiles": ["uv.lock"],
+      "setup": "sudo apt-get update -qq && sudo apt-get install -y -qq libpq-dev && uv sync --frozen",
+      "defaultCmd": "uv run pytest -m \"not integration\"",
+      "notes": "Python 3.12 CSM engine (libpq-dev for psycopg2)"
+    },
+    "ppp": {
+      "githubRepo": "lightxlab/ppp",
+      "template": "universal",
+      "vcpus": 4,
+      "memMiB": 8192,
+      "snapshot": "ready-ppp",
+      "remoteDir": "/data/workspace/ppp",
+      "lockfiles": ["go.mod", "go.sum"],
+      "setup": "go mod download && go build ./...",
+      "defaultCmd": "go test ./...",
+      "notes": "Go 1.25 Prophet parser service"
+    },
+    "lightcli": {
+      "githubRepo": "lightxlab/lightcli",
+      "template": "universal",
+      "vcpus": 2,
+      "memMiB": 4096,
+      "snapshot": "ready-lightcli",
+      "remoteDir": "/data/workspace/lightcli",
+      "lockfiles": ["uv.lock"],
+      "setup": "uv sync --frozen",
+      "defaultCmd": "uv run pytest",
+      "notes": "Lightweight Python CLI/MCP"
+    },
+    "xharness": {
+      "githubRepo": "lightxlab/xharness",
+      "template": "universal",
+      "vcpus": 2,
+      "memMiB": 4096,
+      "snapshot": "ready-xharness",
+      "remoteDir": "/data/workspace/xharness",
+      "lockfiles": ["package-lock.json", "python/uv.lock"],
+      "setup": "npm ci && (cd python && uv sync --frozen)",
+      "defaultCmd": "cd python && uv run pytest && cd .. && npm run typecheck && npm test",
+      "notes": "Dual TypeScript + Python harness"
+    },
+    "lightcurve": {
+      "githubRepo": "lightxlab/lightcurve",
+      "template": "universal",
+      "vcpus": 2,
+      "memMiB": 4096,
+      "snapshot": "ready-lightcurve",
+      "remoteDir": "/data/workspace/lightcurve",
+      "lockfiles": ["uv.lock"],
+      "setup": "uv sync --frozen",
+      "defaultCmd": "uv run pytest",
+      "notes": "Python 3.12 ChinaBond curve service"
+    },
+    "kstack": {
+      "githubRepo": "kipyin/kstack",
+      "template": "universal",
+      "vcpus": 2,
+      "memMiB": 4096,
+      "snapshot": "ready-kstack",
+      "remoteDir": "/data/workspace/kstack",
+      "lockfiles": ["packages/kstack/package-lock.json"],
+      "setup": "cd packages/kstack && npm ci",
+      "defaultCmd": "cd packages/kstack && npm test",
+      "notes": "Node 22 skills & instruction linker"
+    }
+  }
+}
