@@ -107,6 +107,25 @@ Put `GIT_SIGNING_KEY` in the Cloud env secret, not in git.
 
 **Done when.** Rebuild log shows the GitHub clone and `Installed skills (<project>)`, exit 0. A smoke commit's author is the configured `GIT_AUTHOR_*` pair, or Cursor's default if those vars were unset. The commit is Verified only when `GIT_SIGNING_KEY` was set. Unsigned otherwise.
 
+## Oil skills
+
+`oil-ux` ships with the global skills on Mac and Cloud. Use `kstack update oil-ux` to
+refresh the pinned copy from [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui).
+If you installed it manually, move any real `oil-ux` directories out of the skill
+paths before `kstack link`. Keep the backups until you have checked the links.
+
+Oil UI Pro requires a separate license. On a Mac, run `bin/oil-ui-pro` from this
+checkout after `kstack link`. Sign in to Oil when prompted. Run the same command
+again to update Pro. The script uses the official Oil CLI and shares Pro across
+`~/.claude/skills`, `~/.agents/skills` and `~/.cursor/skills`.
+
+New installs go into `~/.local/share/kstack/oil/skills` so the CLI's bundled
+skills stay separate from the pinned `oil-ux`. The script reuses an existing
+real `~/.claude/skills/oil-ui-pro` directory in place. Review the CLI prompt
+when updating in place. Oil can add missing companions and remove the free
+`oil-ui` in the same agent. The script stops on conflicting Pro links or copies.
+Cloud installs never fetch Pro.
+
 ## Commands
 
 ```

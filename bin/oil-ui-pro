@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cli=https://codeload.github.com/oil-oil/oil-cli/tar.gz/df0155b7e40960369f7a191a9e0faac2667d71bb
+roots=("$HOME/.claude/skills" "$HOME/.agents/skills" "$HOME/.cursor/skills")
+store="$HOME/.local/share/kstack/oil/skills"
+if [[ -d "${roots[0]}/oil-ui-pro" && ! -L "${roots[0]}/oil-ui-pro" ]]; then
+  store="${roots[0]}"
+fi
+pro="$store/oil-ui-pro"
+
+if [[ -L "$pro" || ( -e "$pro" && ! -f "$pro/SKILL.md" ) ]]; then
+  echo "Refusing to replace $pro" >&2
+  exit 1
+fi
+for root in "${roots[@]}"; do
+  dest="$root/oil-ui-pro"
+  if [[ ( -e "$dest" || -L "$dest" ) && ! "$dest" -ef "$pro" ]]; then
+    echo "Conflicting installation at $dest. Move it aside before retrying." >&2
+    exit 1
+  fi
+done
+
+if [[ -f "$pro/SKILL.md" ]]; then
+  npx -y "$cli" update oil-ui-pro --path "$pro"
+else
+  npx -y "$cli" install oil-ui-pro --to "$store"
+fi
+
+if [[ ! -f "$pro/SKILL.md" ]]; then
+  echo "Oil CLI did not install $pro/SKILL.md" >&2
+  exit 1
+fi
+for root in "${roots[@]}"; do
+  mkdir -p "$root"
+  if [[ ! "$root/oil-ui-pro" -ef "$pro" ]]; then
+    ln -s "$pro" "$root/oil-ui-pro"
+  fi
+done
