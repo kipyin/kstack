@@ -24,6 +24,8 @@ describe("install.sh", () => {
     const dest = join(home, ".cursor", "skills");
     assert.equal(existsSync(join(dest, "wizard", "SKILL.md")), true);
     assert.equal(existsSync(join(dest, "humanizer-zh", "SKILL.md")), true);
+    assert.equal(existsSync(join(dest, "oil-ux", "SKILL.md")), true);
+    assert.equal(existsSync(join(dest, "oil-ui-pro")), false);
     const names = readdirSync(dest);
     assert.ok(!names.includes("db-create-update"));
   });

@@ -30,6 +30,18 @@
         "wizard": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1"
       },
       "fetchedAt": "2026-09-25T15:37:42.797Z"
+    },
+    "oil-oil/oil-ui": {
+      "source": "oil-oil/oil-ui",
+      "pin": "456e6cf29db8a19c5d709aaedd8f11e5b03448c0",
+      "tier": "global",
+      "skills": [
+        "oil-ux"
+      ],
+      "hashes": {
+        "oil-ux": "d55a4aa7aaea712eab3d56eadcdeec8ae6b650a978c9b40a0248b05c544c3c27"
+      },
+      "fetchedAt": "2026-12-16T16:32:01.000Z"
     }
   }
 }
