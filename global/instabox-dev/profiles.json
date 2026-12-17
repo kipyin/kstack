@@ -20,7 +20,7 @@
       "remoteDir": "/data/workspace/lightmind",
       "lockfiles": ["package-lock.json"],
       "setup": "npm ci && npx playwright install chromium",
-      "defaultCmd": "npm run lint && npm run typecheck && npm test",
+      "defaultCmd": "npm run lint && npm run typecheck && npm run build:bundle && npm run smoke:bundle && npm test",
       "notes": "Node 22 + Playwright Chromium (safe-zone:guard)"
     },
     "lightology": {

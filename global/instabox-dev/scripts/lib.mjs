@@ -239,6 +239,25 @@ export function walkNonGitFiles(rootDir, { keep = [] } = {}) {
   return out.sort();
 }
 
+export function buildReconcileScript(remoteDir) {
+  return [
+    "set -euo pipefail",
+    `DIR=${shellQuote(remoteDir)}`,
+    'mkdir -p "$DIR"',
+    'cat > "$DIR/.ibox-manifest.new"',
+    'if [ -f "$DIR/.ibox-manifest" ]; then',
+    '  LC_ALL=C sort -u "$DIR/.ibox-manifest" > "$DIR/.ibox-manifest.old.sorted"',
+    '  LC_ALL=C sort -u "$DIR/.ibox-manifest.new" > "$DIR/.ibox-manifest.new.sorted"',
+    '  LC_ALL=C comm -23 "$DIR/.ibox-manifest.old.sorted" "$DIR/.ibox-manifest.new.sorted" | while IFS= read -r rel; do',
+    '    case "$rel" in ""|/*|*..*) continue ;; esac',
+    '    rm -f "$DIR/$rel"',
+    "  done",
+    '  rm -f "$DIR/.ibox-manifest.old.sorted" "$DIR/.ibox-manifest.new.sorted"',
+    "fi",
+    'mv "$DIR/.ibox-manifest.new" "$DIR/.ibox-manifest"',
+  ].join("\n");
+}
+
 export function computeLockHash(repoRoot, lockfiles = []) {
   const hash = createHash("sha256");
   let found = 0;

@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import {
   buildCreateArgs,
   buildExecArgs,
+  buildReconcileScript,
   classifyAuditBoxes,
   computeLockHash,
   detectRepo,
@@ -80,6 +82,10 @@ describe("repo detection & profiles", () => {
     assert.equal(lm.vcpus, 8);
     assert.equal(lm.memMiB, 16384);
     assert.equal(lm.snapshot, "ready-lightmind");
+    assert.equal(
+      lm.defaultCmd,
+      "npm run lint && npm run typecheck && npm run build:bundle && npm run smoke:bundle && npm test",
+    );
 
     const lh = resolveProfile("lighthouse", { config: cfg });
     assert.equal(lh.template, "universal");
@@ -196,6 +202,35 @@ describe("box naming & CLI args", () => {
 });
 
 describe("sync filtering & lock hashing", () => {
+  it("uses C collation for both manifest sorts and comm", () => {
+    const script = buildReconcileScript("/data/workspace/repo");
+    assert.equal(script.match(/LC_ALL=C sort -u\b/g)?.length, 2);
+    assert.match(script, /LC_ALL=C comm -23\b/);
+  });
+
+  it("removes only stale paths with mixed case and punctuation", () => {
+    const dir = mkdtempSync(join(tmpdir(), "ibox-manifest-"));
+    try {
+      const locales = execFileSync("locale", ["-a"], { encoding: "utf8" }).split("\n");
+      const locale = locales.find((name) => /^en_US\.utf-?8$/i.test(name)) ?? "C";
+      for (const path of ["Z-old", "_keep", "a-new"]) writeFileSync(join(dir, path), "");
+      const manifest = join(dir, ".ibox-manifest");
+      writeFileSync(manifest, "_keep\nZ-old\n");
+      const input = "a-new\n_keep\n";
+      const result = spawnSync("bash", ["-c", buildReconcileScript(dir)], {
+        input,
+        encoding: "utf8",
+        env: { ...process.env, LC_ALL: locale },
+      });
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(result.stderr, "");
+      assert.deepEqual(readdirSync(dir).sort(), [".ibox-manifest", "_keep", "a-new"]);
+      assert.equal(readFileSync(manifest, "utf8"), input);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it("excludes untracked .env and build/deps dirs while keeping tracked files and .env.example", () => {
     const files = filterSyncPaths({
       tracked: ["src/index.ts", "build/tracked.ts", ".env.example", "deleted.ts"],
