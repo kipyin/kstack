@@ -3,6 +3,20 @@
   "$comment": "Vendored package pins. First-party skill folders not named in any package.skills are never overwritten by kstack sync/update.",
   "version": 1,
   "packages": {
+    "backnotprop/pstack": {
+      "source": "backnotprop/pstack",
+      "pin": "8dc8b6a4d148e04599f0f09ea5043e7a8f87a343",
+      "tier": "global",
+      "skills": [
+        "sharpen",
+        "reframe"
+      ],
+      "hashes": {
+        "sharpen": "aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031",
+        "reframe": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3"
+      },
+      "fetchedAt": "2026-12-22T02:51:23.305Z"
+    },
     "iofficeai/officecli": {
       "source": "iofficeai/officecli",
       "pin": "1ced45e900782c5083ed550ddf328ee974e425e7",
