@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; font-src data:; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>UI review</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<div id="shell">
+ <aside id="nav" aria-label="Review queue">
+  <header class="bar">
+   <div class="brand">
+    <a class="brand-mark" href="https://github.com/stablyai/jstack" target="_blank" rel="noopener noreferrer" aria-label="jstack on GitHub (opens in a new tab)" title="jstack on GitHub">J</a>
+    <h1>UI review</h1>
+   </div>
+   <button id="close-nav" class="icon" data-icon="PanelLeftClose" aria-label="Hide sidebar"></button>
+  </header>
+  <section class="controls">
+   <div class="row smallgap">
+    <div class="search"><span data-icon="Search"></span><input id="search" type="text" placeholder="Search or paste an ID" autocomplete="off" spellcheck="false" aria-label="Search all changes"><kbd>/</kbd><button class="icon" data-icon="X" aria-label="Clear search" id="clear" hidden></button></div>
+    <button class="icon bordered" id="filter" data-icon="ListFilter" aria-label="Filter changes" aria-expanded="false" aria-controls="filters"></button>
+   </div>
+   <div id="filters" hidden>
+    <label>Area<select id="area" aria-label="Filter by area"><option value="">All areas</option></select></label>
+    <label>Type<select id="priority"><option value="">P0 and P1</option><option value="p0">P0 · Layout and UX</option><option value="p1">P1 · Polish</option></select></label>
+    <label>Review<select id="status"><option value="">All decisions</option><option value="open">Unreviewed</option><option value="take">Take</option><option value="skip">Skip</option><option value="revise">Needs work</option><option value="notes">With notes</option></select></label>
+   </div>
+   <div class="bar detail" id="match" hidden><span id="matches"></span><button id="reset" class="textlink">Clear filters</button></div>
+  </section>
+  <nav id="queue" aria-label="Changes"></nav>
+  <footer class="aside-bottom">
+   <label id="auto-small" class="toggle"><input type="checkbox" id="auto-mini"><span>Auto-next after Take or Skip</span></label>
+   <button id="progress" class="progress" aria-label="Review progress and decisions"><span class="bar"><span id="total"></span><span id="percent"></span></span><span class="meter"><span id="fill"></span></span></button>
+  </footer>
+ </aside>
+ <div id="veil"></div>
+ <main id="main">
+  <header id="rail" class="bar">
+   <div class="row left">
+    <button id="open-nav" class="icon" aria-label="Show sidebar" data-icon="PanelLeftOpen"></button>
+    <button id="back" class="textlink back" hidden></button><span id="topic"></span>
+   </div>
+   <div class="row utilities">
+    <button id="save" class="inline subtle" aria-live="polite"></button>
+    <button class="icon" data-icon="Undo2" id="undo" disabled aria-label="Undo decision (Ctrl or ⌘ Z)"></button>
+    <button class="icon" data-icon="Keyboard" id="help" aria-label="Keyboard shortcuts and help"></button>
+    <label class="icon theme-control"><span id="theme" aria-hidden="true"></span>
+     <select id="appearance" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <button class="action primary" id="summary" data-icon="ListChecks">Decisions<span id="summary-count" hidden></span></button>
+   </div>
+  </header>
+  <div id="alert" hidden></div>
+  <div id="blank" hidden>
+   <span class="disc" data-icon="Search"></span><h2 id="empty-title"></h2><p id="empty-info"></p><button class="action" id="show-all">Show all changes</button>
+  </div>
+  <div id="reader">
+   <div id="content">
+    <section id="heading">
+     <div class="bar review-meta">
+      <div class="row smallgap"><button id="identifier" class="id inline"></button><span id="kind"></span></div>
+      <div id="estimates" hidden></div>
+      <span class="row" id="indicator"></span>
+     </div>
+     <h2 id="title" tabindex="-1"></h2>
+     <p id="caption"></p>
+    </section>
+    <section id="compare" aria-label="Before and after screenshots">
+     <header class="bar" id="view-tools">
+      <div class="row">
+       <button id="leave" class="icon" aria-label="Exit full screen (Escape)" data-icon="ArrowLeft"></button>
+       <div class="tabs" id="views" role="group" aria-label="Comparison mode">
+        <button data-view="split" data-icon="Columns2" aria-label="Side by side" aria-keyshortcuts="1" title="Side by side (1)"><span>Side by side</span><kbd aria-hidden="true">1</kbd></button>
+        <button data-view="wipe" data-icon="SquareSplitHorizontal" aria-label="Slider" aria-keyshortcuts="2" title="Slider (2)"><span>Slider</span><kbd aria-hidden="true">2</kbd></button>
+        <button data-view="flip" data-icon="Replace" aria-label="Flip" aria-keyshortcuts="3" title="Flip (3)"><span>Flip</span><kbd aria-hidden="true">3</kbd></button>
+       </div>
+       <span id="wide-id"></span>
+      </div>
+      <div class="row tight"><button class="icon" id="width" data-icon="MoveHorizontal" aria-label="Fit width (W)"></button>
+       <button class="icon" id="minus" data-icon="Minus" aria-label="Zoom out"></button>
+       <button class="scale" id="size" aria-label="Switch between fit and actual pixels"></button>
+       <button class="icon" id="plus" data-icon="Plus" aria-label="Zoom in"></button>
+       <span class="divider"></span><button class="icon" id="expand" data-icon="Maximize2" aria-label="Full screen (F)"></button>
+      </div>
+     </header>
+     <div id="canvas"></div>
+     <div id="wide-foot" class="bar"><span id="wide-result" aria-live="polite"></span><span id="wide-title"></span><div class="row"><button class="icon" data-go="-1" data-icon="ChevronLeft" aria-label="Previous change"></button><span id="wide-index"></span><button class="icon" data-go="1" data-icon="ChevronRight" aria-label="Next change"></button></div></div>
+    </section>
+   </div>
+   <footer id="dock">
+    <div id="note-wrap" hidden>
+     <label for="note" class="bar"><span id="note-label"></span><span class="muted" id="characters"></span></label>
+     <textarea id="note" maxlength="8000" rows="3" placeholder="What would you change?"></textarea>
+     <div class="bar detail"><span id="note-info"></span><button id="done" class="textlink">Done</button></div>
+    </div>
+    <div class="bar" id="actions">
+     <div class="row" id="votes">
+      <button class="action take" data-choice="take" data-icon="Check">Take<kbd>T</kbd></button>
+      <button class="action skip" data-choice="skip" data-icon="X">Skip<kbd>S</kbd></button>
+      <button class="action revise" data-choice="revise" data-icon="PenLine">Needs work<kbd>R</kbd></button>
+      <button class="action" id="feedback" aria-expanded="false" aria-controls="note-wrap" aria-label="Add note (N)"></button>
+     </div>
+     <div class="row advance">
+      <label class="toggle"><input type="checkbox" id="auto"><span>Auto-next</span></label>
+      <button class="action previous" data-go="-1" data-icon="ChevronLeft" aria-label="Previous change (Left)"></button>
+      <button class="action primary" id="next" data-go="1" aria-label="Next change (Right)"><span>Next</span><span data-icon="ChevronRight"></span></button>
+     </div>
+    </div>
+   </footer>
+  </div>
+ </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+ <header class="bar"><h2 id="dialog-title" tabindex="-1" autofocus></h2><button data-icon="X" id="dismiss" class="icon" aria-label="Close"></button></header>
+ <section id="dialog-content"></section><footer id="dialog-foot"></footer>
+</dialog>
+<div id="toast" hidden role="status"></div>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+<input type="file" id="import" hidden accept="application/json,.json">
+<template id="licenses"><pre>%%LICENSE%%</pre></template>
+<script>
+'use strict';
+const DATA=%%DATA%%;
+const IMAGES=%%IMAGES%%;
+const ICON=%%ICONS%%;
+%%CODE%%
+</script>
+</body>
+</html>

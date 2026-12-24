@@ -56,6 +56,18 @@
         "oil-ux": "d55a4aa7aaea712eab3d56eadcdeec8ae6b650a978c9b40a0248b05c544c3c27"
       },
       "fetchedAt": "2026-12-16T16:32:01.000Z"
+    },
+    "stablyai/jstack": {
+      "source": "stablyai/jstack",
+      "pin": "b06557a494ec12d856bbf48de92091584eaac72a",
+      "tier": "global",
+      "skills": [
+        "ui-diff"
+      ],
+      "hashes": {
+        "ui-diff": "ecf7b12c81a84a4e5966497692df92e22d56f994383cbb9fab49de348a9638a5"
+      },
+      "fetchedAt": "2026-12-24T04:28:00.396Z"
     }
   }
 }
